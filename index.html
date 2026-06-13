@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Cumpleaños! 💖</title>
+    <style>
+        /* Configuración General para Pantalla de Teléfono */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #ffe6e6; /* Fondo rosa pastel */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Fondo Animado de Corazones y Pasteles */
+        .background-decorations {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .emoji {
+            position: absolute;
+            font-size: 24px;
+            animation: float Up 6s linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) rotate(0deg);
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Contenedor Principal de la Carta */
+        .envelope-container {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            background-color: #ff6680;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            cursor: pointer;
+            z-index: 10;
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+        }
+
+        /* El sobre visto desde arriba (Solapa) */
+        .envelope-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 120px solid #ff4d6d;
+            transform-origin: top;
+            transition: transform 0.4s ease 0.4s, z-index 0.2s ease 0.4s;
+            z-index: 12;
+        }
+
+        /* Lados del sobre */
+        .envelope-container::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            border-left: 160px solid #ff8093;
+            border-right: 160px solid #ff8093;
+            border-bottom: 110px solid #ff8093;
+            border-top: 110px solid transparent;
+            border-radius: 0 0 10px 10px;
+            z-index: 11;
+        }
+
+        /* El Texto de "Tócame" sobre el sobre cerrado */
+        .instruction {
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            top: 60%;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            z-index: 13;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+            transition: opacity 0.3s ease;
+        }
+
+        /* La Carta Oculta Dentro */
+        .letter {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 300px;
+            height: 200px;
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            z-index: 5;
+            transition: transform 0.6s ease 0.2s, height 0.6s ease 0.2s;
+            overflow-y: auto; /* Permite scroll si tu carta es muy larga */
+            text-align: center;
+        }
+
+        .letter h1 {
+            color: #d90429;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .letter p {
+            color: #4a4a4a;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        /* --- ESTADOS CUANDO SE ABRE (JavaScript añadirá la clase .open) --- */
+        
+        /* 1. Voltear solapa del sobre hacia arriba */
+        .envelope-container.open::before {
+            transform: rotateX(180deg);
+            z-index: 4;
+        }
+
+        /* 2. Sacar la carta hacia arriba y agrandarla */
+        .envelope-container.open .letter {
+            transform: translateY(-160px);
+            height: 380px; /* Se expande para que lea bien en el móvil */
+            z-index: 20;
+        }
+
+        /* 3. Ocultar el texto de instrucción */
+        .envelope-container.open .instruction {
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-decorations" id="bgDecorations"></div>
+
+    <div class="envelope-container" onclick="toggleLetter(this)">
+        <div class="instruction">Presiona aquí ❤️</div>
+        
+        <div class="letter">
+            <h1>¡Feliz Cumpleaños, Mi Amor! 🎂💖</h1>
+            <br>
+            <p>Hoy es un día increíble porque celebra el nacimiento de la persona más especial para mi.</p>
+            <br>
+            <p>Perdon lo de anoche,te amo azuquita, espero hallas tenido un buen dia, te amo mucho mi niña, gracias por apoyarme y estar hay en los momentos que necesite de alguien. ✨</p>
+            <br>
+            <p>mis mejores deseos mi niña linda I'love you my baby, ¡te lo mereces todo! 🧸🎈</p>
+            <br>
+            <p><strong>Con todo mi amor.ATT:Ciel(JR)</strong></p>
+        </div>
+    </div>
+
+    <script>
+        // Función para abrir/cerrar la carta al tocarla
+        function toggleLetter(envelope) {
+            envelope.classList.toggle('open');
+        }
+
+        // Generador de corazones y pasteles flotantes en el fondo
+        const bg = document.getElementById('bgDecorations');
+        const emojis = ['❤️', '💖', '🎂', '🕯️', '🧁', '✨'];
+
+        function createEmoji() {
+            const div = document.createElement('div');
+            div.classList.add('emoji');
+            
+            // Elegir emoji aleatorio
+            div.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            
+            // Posición horizontal aleatoria
+            div.style.left = Math.random() * 100 + 'vw';
+            
+            // Tamaño aleatorio para dar profundidad
+            div.style.fontSize = Math.random() * (28 - 18) + 18 + 'px';
+            
+            // Velocidad aleatoria de la animación
+            div.style.animationDuration = Math.random() * (8 - 4) + 4 + 's';
+
+            bg.appendChild(div);
+
+            // Eliminar el emoji después de que termine de flotar para no saturar el móvil
+            setTimeout(() => {
+                div.remove();
+            }, 8000);
+        }
+
+        // Crear un emoji nuevo cada 400 milisegundos
+        setInterval(createEmoji, 400);
+    </script>
+</body>
+</html>
